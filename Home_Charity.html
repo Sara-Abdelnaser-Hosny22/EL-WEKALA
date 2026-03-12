@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EL-WEKALA — Charity</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="Assets/CSS/Home_Charity.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="Home_Charity.html">
+        <img src="Assets/Images/logo.png" alt="Logo" class="me-2 logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="Home_Charity.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Donations_Charity.html">Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#aboutSection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contactSection">Contact Us</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <div class="dropdown">
+            <button class="icon-btn position-relative" id="notifBtn"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                    aria-expanded="false" title="Notifications">
+              <i class="bi bi-bell"></i>
+              <span id="notifCount" class="badge bg-danger rounded-pill cart-badge notif-badge d-none">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end notif-dropdown" aria-labelledby="notifBtn">
+              <div class="notif-header">
+                <span><i class="bi bi-bell me-1"></i>Notifications</span>
+                <button class="btn-clear-notif" onclick="clearAllNotifications()">Clear all</button>
+              </div>
+              <div class="notif-list-scroll">
+                <ul id="notifList" style="list-style:none; margin:0; padding:0;">
+                  <li class="notif-empty">
+                    <i class="bi bi-bell-slash fs-4 d-block mb-1"></i>No notifications yet
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="ch-hero">
+    <div class="ch-hero-img-wrap">
+      <img src="Assets/Images/hero1.jpg" alt="Donations" class="ch-hero-img">
+    </div>
+    <div class="ch-hero-body">
+      <h1 class="ch-hero-title">Every Donation<br><span class="ch-hero-accent">Makes a Difference</span></h1>
+      <p class="ch-hero-sub">Manage incoming clothing donations from generous donors.<br>Accept, track, and make a real difference in your community.</p>
+      <a href="Donations_Charity.html" class="ch-hero-btn">View Donations</a>
+    </div>
+    <div class="ch-hero-scroll"><i class="bi bi-chevron-double-down"></i></div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="ch-hiw-section">
+    <div class="container">
+      <div class="ch-section-label">SIMPLE PROCESS</div>
+      <h2 class="ch-section-title">How Donations Work</h2>
+      <p class="ch-section-sub">Four easy steps to make your donation</p>
+
+      <div class="ch-hiw-grid">
+
+        <div class="ch-hiw-card">
+          <div class="ch-hiw-img-wrap">
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=80" alt="Donor Submits" class="ch-hiw-img">
+            <div class="ch-hiw-img-overlay"></div>
+            <div class="ch-hiw-num-badge">01</div>
+            <div class="ch-hiw-icon-wrap"><i class="bi bi-person-heart"></i></div>
+          </div>
+          <div class="ch-hiw-card-body">
+            <h5>Donor Submits</h5>
+            <p>A user submits a donation request with photos and item details through the platform.</p>
+          </div>
+        </div>
+
+        <div class="ch-hiw-card">
+          <div class="ch-hiw-img-wrap">
+            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=600&q=80" alt="You Review" class="ch-hiw-img">
+            <div class="ch-hiw-img-overlay"></div>
+            <div class="ch-hiw-num-badge">02</div>
+            <div class="ch-hiw-icon-wrap"><i class="bi bi-check2-circle"></i></div>
+          </div>
+          <div class="ch-hiw-card-body">
+            <h5>You Review</h5>
+            <p>Browse incoming donations and accept or reject based on your charity's needs.</p>
+          </div>
+        </div>
+
+        <div class="ch-hiw-card">
+          <div class="ch-hiw-img-wrap">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=80" alt="Get Approved" class="ch-hiw-img">
+            <div class="ch-hiw-img-overlay"></div>
+            <div class="ch-hiw-num-badge">03</div>
+            <div class="ch-hiw-icon-wrap"><i class="bi bi-patch-check"></i></div>
+          </div>
+          <div class="ch-hiw-card-body">
+            <h5>Get Approved</h5>
+            <p>Confirm the donation and notify the donor that their items have been accepted.</p>
+          </div>
+        </div>
+
+        <div class="ch-hiw-card">
+          <div class="ch-hiw-img-wrap">
+            <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600&q=80" alt="We Pick Up" class="ch-hiw-img">
+            <div class="ch-hiw-img-overlay"></div>
+            <div class="ch-hiw-num-badge">04</div>
+            <div class="ch-hiw-icon-wrap"><i class="bi bi-truck"></i></div>
+          </div>
+          <div class="ch-hiw-card-body">
+            <h5>We Pick Up</h5>
+            <p>Schedule collection and our team delivers the items directly to your charity.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="aboutSection" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3 class="fw-bold mb-3">About Us</h3>
+          <p class="aboutus">
+            EL-WEKALA is a modern platform focused on extending the life of clothing and promoting sustainable fashion. <br>
+            We offer a safe and easy way to buy and sell pre-owned garments. <br>
+            You can also donate items directly to trusted charities. <br>
+            Our mission is to create a community that values reuse, reduces waste, and supports responsible fashion choices.
+          </p>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="Assets/Images/about.jpeg" alt="About EL-WEKALA" class="img-fluid rounded shadow">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contactSection" class="pt-5 text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">EL-WEKALA</h5>
+          <p class="text-muted custom-size">A trusted platform to buy, sell, and donate second-life clothing — simple, secure, and impactful.</p>
+          <div class="mt-2">
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="Home_Charity.html" class="footer-link">Home</a></li>
+            <li><a href="Donations_Charity.html" class="footer-link">Donations</a></li>
+            <li><a href="#aboutSection" class="footer-link">About Us</a></li>
+            <li><a href="#contactSection" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Newsletter</h6>
+          <form id="newsletterForm" class="d-flex">
+            <input id="newsletterEmail" class="form-control form-control-sm me-2" type="email" placeholder="Enter your email" required>
+            <button class="btn btn-subscribe btn-sm" type="submit">Subscribe</button>
+          </form>
+          <p class="text-muted custom-size">Subscribe to receive updates and exclusive offers.</p>
+          <p id="newsletterMsg" class="small mt-1"></p>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center small pb-3">
+          © <span id="year"></span> EL-WEKALA — All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Assets/JS/Home_Charity.js"></script>
+</body>
+</html>

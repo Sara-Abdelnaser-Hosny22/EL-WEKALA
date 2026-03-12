@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Profile | EL-WEKALA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="Assets/CSS/Home.css" />
+  <link rel="stylesheet" href="Assets/CSS/My_Profile.css" />
+</head>
+<body>
+
+  <!-- NAVBAR — Personal -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="Home.html">
+        <img src="Assets/Images/logo.png" alt="Logo" class="me-2 logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Shopping.html">Shopping</a></li>
+          <li class="nav-item"><a class="nav-link" href="Donations.html">Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#aboutSection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#contactSection">Contact Us</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Search -->
+          <form class="d-flex me-2" onsubmit="event.preventDefault(); applySearch();" style="position:relative;">
+            <div class="input-group search-box">
+              <input id="searchInput" type="search" class="form-control form-control-sm"
+                     placeholder="Search products..." aria-label="Search"
+                     oninput="liveSearch(this.value)" autocomplete="off">
+              <button class="icon-btn" type="button" onclick="applySearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <div id="searchDropdown" class="search-dropdown" style="display:none;">
+              <div id="searchDropdownList"></div>
+            </div>
+          </form>
+
+          <!-- Cart -->
+          <button class="icon-btn position-relative" onclick="window.location.href='Cart.html'" title="Cart">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="badge bg-danger rounded-pill cart-badge">0</span>
+          </button>
+
+          <!-- Notifications -->
+          <div class="dropdown">
+            <button class="icon-btn position-relative" id="notifBtn"
+                    data-bs-toggle="dropdown" data-bs-auto-close="outside"
+                    aria-expanded="false" title="Notifications">
+              <i class="bi bi-bell"></i>
+              <span id="notifCount" class="badge bg-danger rounded-pill cart-badge notif-badge d-none">0</span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end notif-dropdown" aria-labelledby="notifBtn">
+              <div class="notif-header">
+                <span><i class="bi bi-bell me-1"></i>Notifications</span>
+                <button class="btn-clear-notif" onclick="clearAllNotifications()">Clear all</button>
+              </div>
+              <div class="notif-list-scroll">
+                <ul id="notifList" style="list-style:none; margin:0; padding:0;">
+                  <li class="notif-empty"><i class="bi bi-bell-slash fs-4 d-block mb-1"></i>No notifications yet</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE WRAPPER -->
+  <div class="profile-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="profile-sidebar">
+      <div class="sidebar-top">
+        <div class="avatar-circle" id="sidebarAvatar">U</div>
+        <div class="sidebar-name"  id="sidebarName">User</div>
+        <div class="sidebar-email" id="sidebarEmail">—</div>
+        <span class="sidebar-type-badge" id="sidebarBadge">Personal</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-tab="personal">
+          <i class="bi bi-person-fill"></i> Personal Info
+        </button>
+        <button class="sidebar-link" data-tab="password">
+          <i class="bi bi-lock-fill"></i> Change Password
+        </button>
+        <button class="sidebar-link" data-tab="settings">
+          <i class="bi bi-gear-fill"></i> Settings
+        </button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="profile-main">
+
+      <!-- PERSONAL INFO -->
+      <section class="tab-section active" id="tab-personal">
+        <div class="section-header">
+          <h3><i class="bi bi-person-fill me-2"></i>Personal Information</h3>
+          <p>View and update your account details</p>
+        </div>
+        <div class="info-card">
+          <form id="personalForm">
+            <div class="form-row-two">
+              <div class="field-group">
+                <label><i class="bi bi-person me-1 text-brand"></i>Full Name</label>
+                <input type="text" id="profileName" class="field-input" placeholder="Your full name">
+              </div>
+              <div class="field-group">
+                <label><i class="bi bi-envelope me-1 text-brand"></i>Email Address</label>
+                <input type="email" id="profileEmail" class="field-input" placeholder="Your email">
+              </div>
+            </div>
+            <div class="form-row-two">
+              <div class="field-group">
+                <label><i class="bi bi-telephone me-1 text-brand"></i>Phone Number</label>
+                <input type="tel" id="profilePhone" class="field-input" placeholder="Your phone number">
+              </div>
+              <div class="field-group">
+                <label><i class="bi bi-shield me-1 text-brand"></i>Account Type</label>
+                <input type="text" id="profileAccountType" class="field-input" value="Personal Account" readonly>
+              </div>
+            </div>
+            <div class="form-actions-right">
+              <button type="submit" class="btn-save">
+                <i class="bi bi-check-circle-fill"></i> Save Changes
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- CHANGE PASSWORD -->
+      <section class="tab-section" id="tab-password">
+        <div class="section-header">
+          <h3><i class="bi bi-lock-fill me-2"></i>Change Password</h3>
+          <p>Keep your account secure</p>
+        </div>
+        <div class="info-card" style="max-width:520px;">
+          <form id="passwordForm">
+            <div class="field-group">
+              <label>Current Password</label>
+              <div class="password-wrap">
+                <input type="password" id="currentPassword" class="field-input" placeholder="Enter current password">
+                <button type="button" class="toggle-pass" onclick="togglePass('currentPassword',this)"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>New Password</label>
+              <div class="password-wrap">
+                <input type="password" id="newPassword" class="field-input" placeholder="Enter new password">
+                <button type="button" class="toggle-pass" onclick="togglePass('newPassword',this)"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Confirm New Password</label>
+              <div class="password-wrap">
+                <input type="password" id="confirmPassword" class="field-input" placeholder="Confirm new password">
+                <button type="button" class="toggle-pass" onclick="togglePass('confirmPassword',this)"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="form-actions-right">
+              <button type="submit" class="btn-save"><i class="bi bi-shield-lock-fill"></i> Update Password</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER — Personal -->
+  <footer id="contactSection" class="pt-5 text-light">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">EL-WEKALA</h5>
+          <p class="text-muted custom-size">A trusted platform to buy, sell, and donate second-life clothing — simple, secure, and impactful.</p>
+          <div class="mt-2">
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram fs-5"></i></a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="Home.html" class="footer-link">Home</a></li>
+            <li><a href="Shopping.html" class="footer-link">Shopping</a></li>
+            <li><a href="Donations.html" class="footer-link">Donations</a></li>
+            <li><a href="Home.html#aboutSection" class="footer-link">About Us</a></li>
+            <li><a href="Home.html#contactSection" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Newsletter</h6>
+          <form id="newsletterForm" class="d-flex">
+            <input id="newsletterEmail" class="form-control form-control-sm me-2" type="email" placeholder="Enter your email" required>
+            <button class="btn btn-subscribe btn-sm" type="submit">Subscribe</button>
+          </form>
+          <p class="text-muted custom-size">Subscribe to receive updates and exclusive offers.</p>
+        </div>
+        <hr class="border-secondary">
+        <div class="text-center small pb-3">© <span id="year"></span> EL-WEKALA — All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Assets/JS/My_Profile.js"></script>
+</body>
+</html>

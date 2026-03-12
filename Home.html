@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EL-WEKALA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="Assets/CSS/Home.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+ 
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+
+      <a class="navbar-brand d-flex align-items-center" href="Home.html">
+        <img src="Assets/Images/logo.png" alt="Logo" class="me-2 logo-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+      
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Shopping.html">Shopping</a></li>
+          <li class="nav-item"><a class="nav-link" href="Donations.html">Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="#aboutSection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contactSection">Contact Us</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Search -->
+          <form class="d-flex me-2" onsubmit="event.preventDefault(); applySearch();" style="position:relative;">
+            <div class="input-group search-box">
+              <input id="searchInput" type="search" class="form-control form-control-sm"
+                     placeholder="Search products..." aria-label="Search"
+                     oninput="liveSearch(this.value)"
+                     autocomplete="off">
+              <button class="icon-btn" type="button" onclick="applySearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+
+            <!-- Search Dropdown -->
+            <div id="searchDropdown" class="search-dropdown" style="display:none;">
+              <div id="searchDropdownList"></div>
+            </div>
+          </form>
+
+          <!-- Cart -->
+          <button class="icon-btn position-relative" onclick="window.location.href='Cart.html'" title="Cart">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="badge bg-danger rounded-pill cart-badge">0</span>
+          </button>
+
+<!--Notifications--> 
+<div class="dropdown">
+  <button class="icon-btn position-relative" id="notifBtn"
+          data-bs-toggle="dropdown"
+          data-bs-auto-close="outside"
+          aria-expanded="false" title="Notifications">
+    <i class="bi bi-bell"></i>
+    <span id="notifCount" class="badge bg-danger rounded-pill cart-badge notif-badge d-none">0</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end notif-dropdown" aria-labelledby="notifBtn">
+    <!-- Header ثابت -->
+    <div class="notif-header">
+      <span><i class="bi bi-bell me-1"></i>Notifications</span>
+      <button class="btn-clear-notif" onclick="clearAllNotifications()">Clear all</button>
+    </div>
+    <!-- القائمة بالـ scroll -->
+    <div class="notif-list-scroll">
+      <ul id="notifList" style="list-style:none; margin:0; padding:0;">
+        <li class="notif-empty">
+          <i class="bi bi-bell-slash fs-4 d-block mb-1"></i>No notifications yet
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+          <!-- Auth area -->
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="heroSection" class="hero-slider" data-aos="slide-up">
+    <div class="slide active">
+      <img src="Assets/Images/hero1.jpg" alt="Hero Image 1">
+      <div class="hero-content">
+        <h1>Pre-Loved Fashion</h1>
+        <p>Shop stylish second-hand clothes at affordable prices.</p>
+        <a href="Shopping.html" class="btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Assets/Images/hero2.jpg" alt="Hero Image 2">
+      <div class="hero-content">
+        <h1>Donate & Make a Difference</h1>
+        <p>Give your clothes a new life by donating to charities.</p>
+        <a href="#productsSection" class="btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="slide">
+      <img src="Assets/Images/hero3.jpg" alt="Hero Image 3">
+      <div class="hero-content">
+        <h1>Sustainable Choices</h1>
+        <p>Join us in reducing waste and supporting communities.</p>
+        <a href="#productsSection" class="btn-shop">Shop Now</a>
+      </div>
+    </div>
+
+    <div class="slider-bar">
+      <div class="bar-segment active" data-index="0"></div>
+      <div class="bar-segment" data-index="1"></div>
+      <div class="bar-segment" data-index="2"></div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS SECTION -->
+  <section id="productsSection" class="container my-5" data-aos="zoom-in">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="fw-bold mb-0">Latest Items</h2>
+    </div>
+
+    <div class="products-slider" style="position:relative;">
+      <button class="slider-btn left" onclick="slideLeft()" aria-label="Previous">&#10094;</button>
+
+      <div class="products-row" id="productsRow">
+        <!-- products injected by JS -->
+      </div>
+
+      <div class="text-center mt-4">
+        <button id="shopMoreBtn" class="btn btn-shopmore" onclick="handleShopMore()">Shop More</button>
+      </div>
+      
+      <button class="slider-btn right" onclick="slideRight()" aria-label="Next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="aboutSection" class="py-5 bg-light" data-aos="slide-up" data-aos-duration="2000">
+    <div class="container">
+      <div class="row align-items-center">
+        
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h3 class="fw-bold mb-3">About Us</h3>
+          <p class="aboutus">
+            EL-WEKALA is a modern platform focused on extending the life of clothing and promoting sustainable fashion. <br>
+            We offer a safe and easy way to buy and sell pre-owned garments. <br>
+            You can also donate items directly to trusted charities. <br>
+            Our mission is to create a community that values reuse, reduces waste, and supports responsible fashion choices.
+          </p>
+        </div>
+
+        <div class="col-lg-6 text-center">
+          <img src="Assets/Images/about.jpeg" alt="About EL-WEKALA" class="img-fluid rounded shadow">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contactSection" class="pt-5 text-light">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">EL-WEKALA</h5>
+          <p class="text-muted custom-size">
+            A trusted platform to buy, sell, and donate second-life clothing — simple, secure, and impactful.
+          </p>
+          <div class="mt-2">
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="Home.html" class="footer-link">Home</a></li>
+            <li><a href="Shopping.html" class="footer-link">Shopping</a></li>
+            <li><a href="Donations.html" class="footer-link">Donations</a></li>
+            <li><a href="#aboutSection" class="footer-link">About Us</a></li>
+            <li><a href="#contactSection" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Newsletter</h6>
+          <form id="newsletterForm" class="d-flex">
+            <input id="newsletterEmail" class="form-control form-control-sm me-2" type="email" placeholder="Enter your email" required>
+            <button class="btn btn-subscribe btn-sm" type="submit">Subscribe</button>
+          </form>
+          <p class="text-muted custom-size">Subscribe to receive updates and exclusive offers.</p>
+          <p id="newsletterMsg" class="small mt-1"></p>
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center small pb-3">
+          © <span id="year"></span> EL-WEKALA — All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Assets/JS/Home.js"></script>
+</body>
+</html>

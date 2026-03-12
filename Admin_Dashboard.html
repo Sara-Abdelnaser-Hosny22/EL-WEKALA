@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard | EL-WEKALA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="Assets/CSS/Admin_Dashboard.css">
+  <style>
+    .rev-period-btn {
+      padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+      border: 1.5px solid var(--border); background: transparent; color: #adb5bd;
+      cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .rev-period-btn.active, .rev-period-btn:hover {
+      background: var(--brand); color: white; border-color: var(--brand);
+    }
+    .rev-period-btns { display: flex; gap: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">W</div>
+      <span class="logo-text">EL-WEKALA</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-section="overview" onclick="switchSection('overview',this)">
+        <i class="bi bi-grid-1x2-fill"></i><span>Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-section="orders" onclick="switchSection('orders',this)">
+        <i class="bi bi-bag-check-fill"></i><span>Orders</span>
+        <span class="nav-badge" id="pendingOrdersBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-section="pickup" onclick="switchSection('pickup',this)">
+        <i class="bi bi-truck"></i><span>Pickup Mgmt</span>
+        <span class="nav-badge" id="pendingPickupBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-section="listings" onclick="switchSection('listings',this)">
+        <i class="bi bi-box-seam"></i><span>Listings</span>
+      </a>
+      <a href="#" class="nav-item" data-section="users" onclick="switchSection('users',this)">
+        <i class="bi bi-people-fill"></i><span>Users</span>
+      </a>
+      <a href="#" class="nav-item" data-section="donations" onclick="switchSection('donations',this)">
+        <i class="bi bi-heart-fill"></i><span>Donations</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="Home.html" class="nav-item">
+        <i class="bi bi-box-arrow-left"></i><span>Back to Site</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="topbar-title" id="topbarTitle">Overview</div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="topbarTime"></div>
+        <div class="admin-chip">
+          <i class="bi bi-shield-fill-check"></i> Admin
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- SECTION: OVERVIEW -->
+      <section id="section-overview" class="dash-section active">
+
+        <div class="section-header">
+          <h2>Dashboard Overview</h2>
+          <p>Real-time platform metrics</p>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi-card" style="--accent:#62BFD0">
+            <div class="kpi-icon"><i class="bi bi-bag-check-fill"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiOrders">—</div>
+              <div class="kpi-label">Total Orders</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkOrders"></canvas></div>
+          </div>
+          <div class="kpi-card" style="--accent:#4ade80">
+            <div class="kpi-icon"><i class="bi bi-cash-coin"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiRevenue">—</div>
+              <div class="kpi-label">Total Revenue</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkRevenue"></canvas></div>
+          </div>
+          <div class="kpi-card" style="--accent:#f59e0b">
+            <div class="kpi-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiUsers">—</div>
+              <div class="kpi-label">Total Users</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkUsers"></canvas></div>
+          </div>
+          <div class="kpi-card" style="--accent:#a78bfa">
+            <div class="kpi-icon"><i class="bi bi-box-seam"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiListings">—</div>
+              <div class="kpi-label">Active Listings</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkListings"></canvas></div>
+          </div>
+          <div class="kpi-card" style="--accent:#f87171">
+            <div class="kpi-icon"><i class="bi bi-heart-fill"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiDonations">—</div>
+              <div class="kpi-label">Donations</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkDonations"></canvas></div>
+          </div>
+          <div class="kpi-card" style="--accent:#38bdf8">
+            <div class="kpi-icon"><i class="bi bi-truck"></i></div>
+            <div class="kpi-body">
+              <div class="kpi-value" id="kpiPickups">—</div>
+              <div class="kpi-label">Pending Pickups</div>
+            </div>
+            <div class="kpi-sparkline"><canvas id="sparkPickups"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+          <div class="chart-card wide">
+            <div class="chart-card-header">
+              <span>Orders Over Time</span>
+              <div class="chart-legend">
+                <span class="leg-dot" style="background:#62BFD0"></span>Orders
+              </div>
+            </div>
+            <canvas id="chartOrdersTimeline" height="120"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header"><span>Order Status</span></div>
+            <canvas id="chartOrderStatus" height="180"></canvas>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <div>
+                <div style="font-weight:700; font-size:0.9rem; color:var(--text-color)">Revenue by Month</div>
+                <div style="font-size:0.75rem; color:#adb5bd; margin-top:2px">Total platform sales</div>
+              </div>
+              <div class="rev-period-btns">
+                <button class="rev-period-btn" data-months="3" onclick="buildRevenueChart(null,3)">3M</button>
+                <button class="rev-period-btn active" data-months="6" onclick="buildRevenueChart(null,6)">6M</button>
+                <button class="rev-period-btn" data-months="12" onclick="buildRevenueChart(null,12)">1Y</button>
+              </div>
+            </div>
+            <canvas id="chartRevenue" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header"><span>User Types</span></div>
+            <canvas id="chartUserTypes" height="180"></canvas>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header"><span>Pickup Status</span></div>
+            <canvas id="chartPickupStatus" height="180"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="activity-card">
+          <div class="chart-card-header"><span>Recent Orders</span></div>
+          <div class="activity-table-wrap">
+            <table class="activity-table">
+              <thead>
+                <tr><th>Order ID</th><th>Total</th><th>Status</th><th>Pickup</th><th>Date</th><th>Action</th></tr>
+              </thead>
+              <tbody id="recentOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION: ORDERS -->
+      <section id="section-orders" class="dash-section">
+        <div class="section-header">
+          <h2>Order Management</h2>
+          <p>View and manage all platform orders</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="orderStatusFilter" onchange="filterOrders()">
+              <option value="">All</option>
+              <option value="Completed">Completed</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Returned">Returned</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="orderSearch" placeholder="Order ID…" oninput="filterOrders()">
+          </div>
+          <button class="btn-refresh" onclick="loadAllOrders()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="table-card">
+          <div id="ordersLoadingState" class="table-loading"><div class="spinner-border text-info"></div></div>
+          <table class="data-table" id="ordersTable">
+            <thead>
+              <tr><th>Order ID</th><th>Items</th><th>Total</th><th>Status</th><th>Pickup Status</th><th>Date</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+          <div id="ordersEmptyState" class="table-empty d-none">
+            <i class="bi bi-inbox fs-1"></i><p>No orders found</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: PICKUP MANAGEMENT -->
+      <section id="section-pickup" class="dash-section">
+        <div class="section-header">
+          <h2>Pickup Management</h2>
+          <p>Manage seller pickup requests and update delivery status</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Pickup Status</label>
+            <select id="pickupStatusFilter" onchange="filterPickups()">
+              <option value="">All</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Collected">Collected</option>
+            </select>
+          </div>
+          <button class="btn-refresh" onclick="loadPickupOrders()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="table-card">
+          <div id="pickupLoadingState" class="table-loading"><div class="spinner-border text-info"></div></div>
+          <table class="data-table" id="pickupTable">
+            <thead>
+              <tr><th>Order ID</th><th>Seller Info</th><th>Address</th><th>Scheduled Date</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="pickupTableBody"></tbody>
+          </table>
+          <div id="pickupEmptyState" class="table-empty d-none">
+            <i class="bi bi-truck fs-1"></i><p>No pickup requests found</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: LISTINGS -->
+      <section id="section-listings" class="dash-section">
+        <div class="section-header">
+          <h2>Listings</h2>
+          <p>All products listed on the platform</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="listingStatusFilter" onchange="filterListings()">
+              <option value="">All</option>
+              <option value="active">Active</option>
+              <option value="sold">Sold</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="listingSearch" placeholder="Product name…" oninput="filterListings()">
+          </div>
+          <button class="btn-refresh" onclick="loadAllListings()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="table-card">
+          <div id="listingsLoadingState" class="table-loading"><div class="spinner-border text-info"></div></div>
+          <table class="data-table" id="listingsTable">
+            <thead>
+              <tr><th>Image</th><th>Title</th><th>Category</th><th>Price</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="listingsTableBody"></tbody>
+          </table>
+          <div id="listingsEmptyState" class="table-empty d-none">
+            <i class="bi bi-box-seam fs-1"></i><p>No listings found</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: USERS -->
+      <section id="section-users" class="dash-section">
+        <div class="section-header">
+          <h2>Users</h2>
+          <p>All registered platform users</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Type</label>
+            <select id="userTypeFilter" onchange="filterUsers()">
+              <option value="">All</option>
+              <option value="personal">Personal</option>
+              <option value="charity">Charity</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Search</label>
+            <input type="text" id="userSearch" placeholder="Name or email…" oninput="filterUsers()">
+          </div>
+          <button class="btn-refresh" onclick="loadAllUsers()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="table-card">
+          <div id="usersLoadingState" class="table-loading"><div class="spinner-border text-info"></div></div>
+          <table class="data-table" id="usersTable">
+            <thead>
+              <tr><th>Name</th><th>Email</th><th>Type</th><th>Phone</th><th>Joined</th></tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+          <div id="usersEmptyState" class="table-empty d-none">
+            <i class="bi bi-people fs-1"></i><p>No users found</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: DONATIONS -->
+      <section id="section-donations" class="dash-section">
+        <div class="section-header">
+          <h2>Donations</h2>
+          <p>All donation records on the platform</p>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label>Status</label>
+            <select id="donationStatusFilter" onchange="filterDonations()">
+              <option value="">All</option>
+              <option value="Pending">Pending</option>
+              <option value="Accepted">Accepted</option>
+              <option value="Rejected">Rejected</option>
+              <option value="PickupScheduled">Pickup Scheduled</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+          <button class="btn-refresh" onclick="loadAllDonations()"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+        </div>
+        <div class="table-card">
+          <div id="donationsLoadingState" class="table-loading"><div class="spinner-border text-info"></div></div>
+          <table class="data-table" id="donationsTable">
+            <thead>
+              <tr><th>ID</th><th>Donor</th><th>Charity</th><th>Items</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody id="donationsTableBody"></tbody>
+          </table>
+          <div id="donationsEmptyState" class="table-empty d-none">
+            <i class="bi bi-heart fs-1"></i><p>No donations found</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ORDER DETAIL MODAL -->
+  <div class="modal fade" id="orderDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content admin-modal">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-bag-check me-2"></i>Order Details</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="orderDetailBody">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PICKUP UPDATE MODAL -->
+  <div class="modal fade" id="pickupUpdateModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content admin-modal">
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="bi bi-truck me-2"></i>Update Pickup Status</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-3">Select the new pickup status for this order:</p>
+          <div class="pickup-status-options">
+            <button class="pickup-opt" onclick="confirmPickupUpdate('Pending')">
+              <i class="bi bi-hourglass-split"></i>
+              <span>Pending</span>
+              <small>Under review</small>
+            </button>
+            <button class="pickup-opt confirmed" onclick="confirmPickupUpdate('Confirmed')">
+              <i class="bi bi-patch-check-fill"></i>
+              <span>Confirmed</span>
+              <small>Schedule pickup</small>
+            </button>
+            <button class="pickup-opt collected" onclick="confirmPickupUpdate('Collected')">
+              <i class="bi bi-box-seam-fill"></i>
+              <span>Collected</span>
+              <small>Item picked up</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="adminToast" class="admin-toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="Assets/JS/Admin_Dashboard.js"></script>
+</body>
+</html>

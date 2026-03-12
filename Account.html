@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account | EL-WEKALA</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="Assets/CSS/Account.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="Home.html">
+        <img src="Assets/Images/logo.png" alt="Logo" class="me-2 logo-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#productsSection">Shopping</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#aboutSection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#contactSection">Contact Us</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <!-- Search -->
+          <form class="d-flex me-2" onsubmit="event.preventDefault(); applySearch();">
+            <div class="input-group search-box">
+              <input id="searchInput" type="search" class="form-control form-control-sm" placeholder="Search..." aria-label="Search">
+              <button class="icon-btn" type="button" onclick="applySearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Cart -->
+          <button class="icon-btn position-relative" onclick="window.location.href='Cart.html'" title="Cart">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="badge bg-danger rounded-pill cart-badge">0</span>
+          </button>
+
+          <!-- Profile Dropdown -->
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN ACCOUNT LAYOUT -->
+  <main class="account-container">
+    <!-- Sidebar -->
+    <aside class="account-sidebar">
+      <div class="account-user-summary">
+        <div class="avatar-circle">
+          <span id="avatarInitial">U</span>
+        </div>
+        <div>
+          <div class="account-username" id="sidebarUserName">User Name</div>
+          <div class="account-email" id="sidebarUserEmail">user@example.com</div>
+        </div>
+      </div>
+
+      <ul class="account-menu" id="accountMenu">
+        <li class="account-menu-item active" data-section="profile">
+          <i class="bi bi-person"></i>
+          <span>My Profile</span>
+        </li>
+        <li class="account-menu-item" data-section="orders">
+          <i class="bi bi-bag"></i>
+          <span>My Orders</span>
+        </li>
+        <li class="account-menu-item" data-section="listings">
+          <i class="bi bi-box-seam"></i>
+          <span>My Listings</span>
+        </li>
+        <li class="account-menu-item" data-section="messages">
+          <i class="bi bi-chat-dots"></i>
+          <span>My Messages</span>
+        </li>
+        <li class="account-menu-item" data-section="help">
+          <i class="bi bi-question-circle"></i>
+          <span>Help Center</span>
+        </li>
+        <li class="account-menu-item" data-section="settings">
+          <i class="bi bi-gear"></i>
+          <span>Account Settings</span>
+        </li>
+        <li><hr></li>
+        <li class="account-menu-item text-danger" id="sidebarLogout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Sign Out</span>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Content -->
+    <section class="account-content">
+      
+      <!-- Profile Section -->
+      <div class="account-section" id="section-profile">
+        <h4 class="section-title">My Profile</h4>
+        <p class="text-muted mb-4">View your personal information and account details.</p>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="info-label">Name</div>
+              <div class="info-value" id="profileName">-</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="info-label">Email</div>
+              <div class="info-value" id="profileEmail">-</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="info-label">Account Type</div>
+              <div class="info-value" id="profileType">-</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="info-card">
+              <div class="info-label">Member Since</div>
+              <div class="info-value" id="profileCreatedAt">-</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div class="account-section d-none" id="section-orders">
+        <h4 class="section-title">My Orders</h4>
+        <p class="text-muted mb-4">Track the products you have purchased from EL-WEKALA.</p>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Order #</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Total</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+
+            <p class="text-muted small mt-3 mb-0" id="ordersEmptyMsg">
+              You have not placed any orders yet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listings Section -->
+      <div class="account-section d-none" id="section-listings">
+        <h4 class="section-title">My Listings</h4>
+        <p class="text-muted mb-4">
+          Manage the items you have listed for sale or donation.
+        </p>
+
+        <div class="d-flex justify-content-end mb-3">
+          <a href="Add_New_Product.html" class="btn btn-sm btn-add-listing">
+            <i class="bi bi-plus-lg me-1"></i> Add New Listing
+          </a>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="row g-3" id="listingsGrid"></div>
+
+            <p class="text-muted small mt-3 mb-0" id="listingsEmptyMsg">
+              You have not created any listings yet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages Section -->
+      <div class="account-section d-none" id="section-messages">
+        <h4 class="section-title">My Messages</h4>
+        <p class="text-muted mb-4">
+          View conversations with buyers, sellers, and charities.
+        </p>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <ul class="list-group list-group-flush" id="messagesList"></ul>
+            <p class="text-muted small mt-3 mb-0" id="messagesEmptyMsg">
+              You have no messages yet.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Help Center Section -->
+      <div class="account-section d-none" id="section-help">
+        <h4 class="section-title">Help Center</h4>
+        <p class="text-muted mb-4">
+          Find quick answers to common questions, or contact our support team.
+        </p>
+
+        <div class="card shadow-sm border-0 mb-3">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-2">Frequently Asked Questions</h6>
+            <ul class="list-unstyled small mb-0">
+              <li class="mb-2">
+                <strong>• How do I list an item for sale?</strong><br>
+                Go to "My Listings" and click "Add New Listing" to create a new item with photos and details.
+              </li>
+              <li class="mb-2">
+                <strong>• How can I track my order?</strong><br>
+                All orders and their current status appear in the "My Orders" section.
+              </li>
+              <li class="mb-0">
+                <strong>• How do donations work?</strong><br>
+                Charities can register and receive donated items through verified listings on EL-WEKALA.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <h6 class="fw-semibold mb-2">Need more help?</h6>
+            <p class="small text-muted mb-2">
+              If you did not find what you are looking for, you can contact our support team.
+            </p>
+            <p class="small mb-1">
+              <i class="bi bi-envelope me-1"></i>
+              <strong>Email:</strong> support@el-wekala.com
+            </p>
+            <p class="small mb-0">
+              <i class="bi bi-clock me-1"></i>
+              <strong>Support hours:</strong> 9:00 AM – 6:00 PM (Cairo time), Sunday to Thursday.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Settings Section -->
+      <div class="account-section d-none" id="section-settings">
+        <h4 class="section-title">Account Settings</h4>
+        <p class="text-muted mb-4">Update basic preferences for your EL-WEKALA account.</p>
+
+        <form class="settings-form">
+          <div class="mb-3">
+            <label class="form-label">Display Name</label>
+            <input type="text" class="form-control" id="settingsDisplayName" placeholder="Enter a display name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Notification Emails</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="settingsNotifyOrders" checked>
+              <label class="form-check-label" for="settingsNotifyOrders">
+                Receive updates about my orders
+              </label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="settingsNotifyOffers">
+              <label class="form-check-label" for="settingsNotifyOffers">
+                Receive offers and updates about new products
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-save-settings" id="saveSettingsBtn">
+            Save Changes
+          </button>
+          <p class="small mt-2 mb-0 text-muted" id="settingsMsg"></p>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contactSection" class="pt-5 text-light">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">EL-WEKALA</h5>
+          <p class="footer-text">
+            A trusted platform to buy, sell, and donate second-life clothing — simple, secure, and impactful.
+          </p>
+          <div class="mt-2">
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="Home.html" class="footer-link">Home</a></li>
+            <li><a href="Home.html#productsSection" class="footer-link">Shopping</a></li>
+            <li><a href="Home.html#aboutSection" class="footer-link">About Us</a></li>
+            <li><a href="Home.html#contactSection" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Newsletter</h6>
+          <form id="newsletterForm" class="d-flex">
+            <input id="newsletterEmail" class="form-control form-control-sm me-2" type="email" placeholder="Enter your email" required>
+            <button class="btn btn-subscribe btn-sm" type="submit">Subscribe</button>
+          </form>
+          <p class="text-muted custom-size">Subscribe to receive updates and exclusive offers.</p>
+          <p id="newsletterMsg" class="small mt-1"></p>
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center small pb-3">
+          © <span id="year"></span> EL-WEKALA — All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="Assets/JS/Account.js"></script>
+</body>
+</html>

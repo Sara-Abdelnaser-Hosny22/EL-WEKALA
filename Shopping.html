@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EL-WEKALA — Shopping</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link rel="stylesheet" href="Assets/CSS/Shopping.css" />
+</head>
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="Home.html">
+        <img src="Assets/Images/logo.png" alt="Logo" class="me-2 logo-img">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="Home.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="Shopping.html">Shopping</a></li>
+          <li class="nav-item"><a class="nav-link " href="Donations.html">Donations</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#aboutSection">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="Home.html#contactSection">Contact Us</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+
+          <!-- Search -->
+          <form class="d-flex me-2" onsubmit="event.preventDefault(); applySearch();" style="position:relative;">
+            <div class="input-group search-box">
+              <input id="searchInput" type="search" class="form-control form-control-sm"
+                     placeholder="Search products..." aria-label="Search"
+                     oninput="liveSearch(this.value)"
+                     autocomplete="off">
+              <button class="icon-btn" type="button" onclick="applySearch()">
+                <i class="bi bi-search"></i>
+              </button>
+            </div>
+            <!-- Search Dropdown -->
+            <div id="searchDropdown" class="search-dropdown" style="display:none;">
+              <div id="searchDropdownList"></div>
+            </div>
+          </form>
+
+          <!-- Cart -->
+          <button class="icon-btn position-relative" onclick="window.location.href='Cart.html'" title="Cart">
+            <i class="bi bi-cart3"></i>
+            <span id="cartCount" class="badge bg-danger rounded-pill cart-badge">0</span>
+          </button>
+
+
+<div class="dropdown">
+  <button class="icon-btn position-relative" id="notifBtn"
+          data-bs-toggle="dropdown"
+          data-bs-auto-close="outside"
+          aria-expanded="false" title="Notifications">
+    <i class="bi bi-bell"></i>
+    <span id="notifCount" class="badge bg-danger rounded-pill cart-badge notif-badge d-none">0</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-end notif-dropdown" aria-labelledby="notifBtn">
+    <!-- Header ثابت -->
+    <div class="notif-header">
+      <span><i class="bi bi-bell me-1"></i>Notifications</span>
+      <button class="btn-clear-notif" onclick="clearAllNotifications()">Clear all</button>
+    </div>
+    <!-- القائمة بالـ scroll -->
+    <div class="notif-list-scroll">
+      <ul id="notifList" style="list-style:none; margin:0; padding:0;">
+        <li class="notif-empty">
+          <i class="bi bi-bell-slash fs-4 d-block mb-1"></i>No notifications yet
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+          <!-- Auth -->
+          <div id="authArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HORIZONTAL FILTER BAR ═══════════════ -->
+  <div class="filter-bar">
+    <div class="filter-bar-inner">
+
+      <!-- Category -->
+      <div class="filter-dropdown-wrap" id="catWrap">
+        <button class="filter-pill" onclick="toggleFilterPanel('catWrap')">
+          <i class="bi bi-tag"></i> Category
+          <span class="pill-count d-none" id="catPillCount">0</span>
+          <i class="bi bi-chevron-down chevron"></i>
+        </button>
+        <div class="filter-panel" id="catPanel">
+          <div id="categoryList"><!-- JS inject --></div>
+        </div>
+      </div>
+
+      <!-- Price -->
+      <div class="filter-dropdown-wrap" id="priceWrap">
+        <button class="filter-pill" onclick="toggleFilterPanel('priceWrap')">
+          <i class="bi bi-currency-dollar"></i> Price
+          <span class="pill-count d-none" id="pricePillCount">✓</span>
+          <i class="bi bi-chevron-down chevron"></i>
+        </button>
+        <div class="filter-panel" id="pricePanel" style="min-width:260px;">
+          <div class="price-labels d-flex justify-content-between mb-2">
+            <span id="priceMinLabel">0 EGP</span>
+            <span id="priceMaxLabel">0 EGP</span>
+          </div>
+          <div class="range-wrapper">
+            <input type="range" id="priceMin" class="range-input" min="0" max="10000" value="0" step="50" oninput="onRangeChange()">
+            <input type="range" id="priceMax" class="range-input" min="0" max="10000" value="10000" step="50" oninput="onRangeChange()">
+            <div class="range-track">
+              <div class="range-fill" id="rangeFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Size -->
+      <div class="filter-dropdown-wrap" id="sizeWrap">
+        <button class="filter-pill" onclick="toggleFilterPanel('sizeWrap')">
+          <i class="bi bi-rulers"></i> Size
+          <span class="pill-count d-none" id="sizePillCount">0</span>
+          <i class="bi bi-chevron-down chevron"></i>
+        </button>
+        <div class="filter-panel" id="sizePanel">
+          <div class="size-grid" id="sizeList"><!-- JS inject --></div>
+        </div>
+      </div>
+
+      <!-- Sort -->
+      <div class="filter-dropdown-wrap" id="sortWrap">
+        <button class="filter-pill" onclick="toggleFilterPanel('sortWrap')">
+          <i class="bi bi-sort-down"></i> Sort
+          <span class="pill-count d-none" id="sortPillCount">✓</span>
+          <i class="bi bi-chevron-down chevron"></i>
+        </button>
+        <div class="filter-panel panel-right" id="sortPanel">
+          <div class="sort-options">
+            <label class="sort-option" data-sort="price-asc">
+              <input type="radio" name="sortBy" value="price-asc" hidden>
+              <i class="bi bi-arrow-up"></i> Price: Low to High
+            </label>
+            <label class="sort-option" data-sort="price-desc">
+              <input type="radio" name="sortBy" value="price-desc" hidden>
+              <i class="bi bi-arrow-down"></i> Price: High to Low
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar-divider"></div>
+
+      <!-- Reset -->
+      <button class="btn-reset-bar" onclick="resetAllFilters()">
+        <i class="bi bi-arrow-counterclockwise"></i> Reset
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════ MAIN ═══════════════ -->
+  <div class="shop-wrapper container-fluid px-4 py-4">
+
+    <!-- Active Filter Tags -->
+    <div id="activeFilterTags" class="active-tags mb-3 d-none"></div>
+
+    <!-- Products Grid -->
+    <div id="productsList" class="products-list"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state d-none">
+      <i class="bi bi-search fs-1 mb-3 d-block"></i>
+      <h5>No items found</h5>
+      <p class="text-muted">Try adjusting your filters or search query.</p>
+      <button class="btn-reset-empty" onclick="resetAllFilters()">Clear All Filters</button>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingSkeleton" class="products-list"></div>
+
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <!-- FOOTER -->
+  <footer id="contactSection" class="pt-5 text-light">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold">EL-WEKALA</h5>
+          <p class="text-muted custom-size">
+            A trusted platform to buy, sell, and donate second-life clothing — simple, secure, and impactful.
+          </p>
+          <div class="mt-2">
+            <a href="#" class="social-icon me-2"><i class="bi bi-facebook fs-5"></i></a>
+            <a href="#" class="social-icon me-2"><i class="bi bi-instagram fs-5"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Quick Links</h6>
+          <ul class="list-unstyled small">
+            <li><a href="Home.html" class="footer-link">Home</a></li>
+            <li><a href="#productsSection" class="footer-link">Shopping</a></li>
+            <li><a href="Donations.html" class="footer-link">Donations</a></li>
+            <li><a href="#aboutSection" class="footer-link">About Us</a></li>
+            <li><a href="#contactSection" class="footer-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <h6 class="fw-semibold">Newsletter</h6>
+          <form id="newsletterForm" class="d-flex">
+            <input id="newsletterEmail" class="form-control form-control-sm me-2" type="email" placeholder="Enter your email" required>
+            <button class="btn btn-subscribe btn-sm" type="submit">Subscribe</button>
+          </form>
+          <p class="text-muted custom-size">Subscribe to receive updates and exclusive offers.</p>
+          <p id="newsletterMsg" class="small mt-1"></p>
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="text-center small pb-3">
+          © <span id="year"></span> EL-WEKALA — All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="Assets/JS/Shopping.js"></script>
+</body>
+</html>

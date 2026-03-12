@@ -1,0 +1,344 @@
+/* Order_Details.css — EL-WEKALA */
+:root {
+  --brand:#62BFD0; --brand-dark:#4da8b8; --muted:#E6F7FA;
+  --bg:#F0FAFF; --text:#03303D; --border:rgba(98,191,208,0.22);
+  --shadow:0 4px 20px rgba(0,0,0,0.07); --radius:12px;
+}
+body { background: var(--bg); }
+
+.page-header-row {
+  display: flex; align-items: flex-start;
+  justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+}
+.page-title { font-size:1.6rem; font-weight:800; color:var(--text); }
+.page-sub   { font-size:0.88rem; color:#6c757d; margin-top:2px; }
+
+.btn-shop-more {
+  display: inline-flex; align-items:center; gap:6px;
+  padding: 9px 22px; background: var(--brand); color: white;
+  border-radius: 10px; font-size: 0.88rem; font-weight: 700;
+  text-decoration: none; transition: all 0.3s ease;
+  border: none; cursor: pointer; white-space: nowrap;
+}
+.btn-shop-more:hover { background:#000; color:white; transform:translateY(-2px); }
+
+/* ── Back Button — لبني + أبيض + أيقونة ── */
+.btn-back {
+  display: inline-flex; align-items:center; gap:8px;
+  padding: 10px 20px;
+  background: var(--brand);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.9rem; font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(98,191,208,0.35);
+}
+.btn-back i { font-size: 1rem; }
+.btn-back:hover {
+  background: #000;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Order Header Card */
+.order-header-card {
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-dark) 100%);
+  border-radius: var(--radius); padding: 1.6rem 2rem;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  flex-wrap: wrap; gap: 1rem;
+  box-shadow: 0 6px 24px rgba(98,191,208,0.35);
+}
+.order-id-label { font-size:0.75rem; font-weight:600; color:rgba(255,255,255,0.75); text-transform:uppercase; }
+.order-id-value { font-size:1.2rem; font-weight:800; color:white; font-family:monospace; margin:2px 0; }
+.order-date    { font-size:0.82rem; color:rgba(255,255,255,0.8); }
+.order-header-right { text-align:right; }
+.order-total-label { font-size:0.75rem; color:rgba(255,255,255,0.75); }
+.order-total-value { font-size:1.5rem; font-weight:800; color:white; }
+
+/* Status badge */
+.order-status-badge {
+  display: inline-block; padding: 4px 14px;
+  border-radius: 20px; font-size: 0.78rem; font-weight:700;
+  margin-bottom: 6px;
+}
+.status-Pending   { background:rgba(255,255,255,0.25); color:white; border:1px solid rgba(255,255,255,0.5); }
+.status-Completed { background:rgba(255,255,255,0.25); color:white; border:1px solid rgba(255,255,255,0.5); }
+.status-Cancelled { background:rgba(220,53,69,0.3);    color:white; border:1px solid rgba(220,53,69,0.5); }
+.status-Returned  { background:rgba(255,255,255,0.2);  color:white; border:1px solid rgba(255,255,255,0.4); }
+
+/* Tracker Card */
+.tracker-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.5rem 1.8rem;
+  border: 1px solid var(--border);
+}
+.tracker-card-title { font-size:0.95rem; font-weight:700; color:var(--text); margin-bottom:1.4rem; }
+
+.tracker-steps { display: flex; align-items: center; justify-content: space-between; }
+.tracker-step { display:flex; flex-direction:column; align-items:center; gap:8px; flex-shrink:0; }
+.tracker-dot {
+  width: 46px; height: 46px; border-radius:50%;
+  background: #e9ecef; color:#adb5bd;
+  display:flex; align-items:center; justify-content:center;
+  font-size: 1.1rem; border:2px solid transparent;
+  transition: all 0.4s ease;
+}
+.tracker-label { font-size:0.72rem; font-weight:600; color:#adb5bd; text-align:center; white-space:nowrap; }
+.tracker-sub   { font-size:0.65rem; color:#adb5bd; text-align:center; }
+
+.tracker-step.done .tracker-dot { background: var(--brand); color: white; border-color: var(--brand); }
+.tracker-step.done .tracker-label { color: var(--brand-dark); }
+
+.tracker-step.active .tracker-dot {
+  background: linear-gradient(135deg,var(--brand),var(--brand-dark));
+  color: white; border-color: var(--brand);
+  box-shadow: 0 4px 15px rgba(98,191,208,0.45);
+  transform: scale(1.15);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.tracker-step.active .tracker-label { color: var(--brand); font-weight:800; }
+@keyframes pulse {
+  0%,100% { box-shadow: 0 4px 15px rgba(98,191,208,0.45); }
+  50%      { box-shadow: 0 4px 25px rgba(98,191,208,0.75); }
+}
+
+.tracker-step.cancelled .tracker-dot { background:#dc3545; color:white; border-color:#dc3545; }
+.tracker-step.cancelled .tracker-label { color:#dc3545; }
+
+.tracker-line {
+  flex:1; height:3px; background:#e9ecef;
+  margin:0 6px; margin-bottom:32px; border-radius:3px;
+}
+.tracker-line.done { background:linear-gradient(90deg,var(--brand),var(--brand-dark)); }
+
+/* Detail Cards */
+.detail-card {
+  background: white; border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 1.4rem 1.6rem;
+  border: 1px solid var(--border);
+}
+.detail-card-title {
+  font-size:0.95rem; font-weight:700; color:var(--text);
+  margin-bottom:1.2rem; padding-bottom:0.8rem;
+  border-bottom:2px solid var(--muted);
+}
+
+/* Order Items */
+.order-item-row {
+  display:flex; align-items:center; gap:1rem;
+  padding: 0.9rem 0; border-bottom:1px solid var(--muted);
+}
+.order-item-row:last-child { border-bottom:none; padding-bottom:0; }
+.order-item-img { width:70px; height:70px; object-fit:cover; border-radius:8px; flex-shrink:0; border:1px solid var(--border); }
+.order-item-details { flex:1; min-width:0; }
+.order-item-title { font-size:0.9rem; font-weight:700; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.order-item-meta  { font-size:0.78rem; color:#6c757d; margin-top:3px; }
+.order-item-price { font-size:0.95rem; font-weight:700; color:var(--text); white-space:nowrap; flex-shrink:0; }
+
+/* Cost Summary */
+.order-cost-summary {
+  background: var(--muted); border-radius: 10px;
+  padding: 1rem 1.2rem; border: 1px solid var(--border);
+}
+.cost-row {
+  display:flex; justify-content:space-between; align-items:center;
+  padding: 5px 0; font-size: 0.9rem; color: #555;
+}
+.cost-row.total {
+  border-top: 1.5px solid rgba(98,191,208,0.3);
+  margin-top: 8px; padding-top: 10px;
+  font-size: 1.05rem; font-weight: 800; color: var(--text);
+}
+
+/* Shipping Info */
+.shipping-info-body { font-size:0.88rem; color:#555; line-height:1.9; }
+.shipping-info-body strong { color:var(--text); }
+
+/* Action Buttons */
+.btn-action {
+  display:inline-flex; align-items:center; gap:7px;
+  padding: 10px 18px; border-radius:8px;
+  font-size:0.88rem; font-weight:600; cursor:pointer;
+  transition: all 0.3s ease; border: none;
+  text-align:center; justify-content:center;
+}
+.btn-action.danger  { background:#fff0f0; color:#dc3545; border:1.5px solid rgba(220,53,69,0.3); }
+.btn-action.danger:hover  { background:#dc3545; color:white; transform:translateY(-2px); }
+.btn-action.warning { background:#fff9e6; color:#856404; border:1.5px solid rgba(255,193,7,0.4); }
+.btn-action.warning:hover { background:#ffc107; color:#000; transform:translateY(-2px); }
+.btn-action:disabled { opacity:0.45; cursor:not-allowed; }
+
+/* ═══════════════════════════════════════
+   NOTIFICATIONS — CSS
+   أضف الكود ده في آخر ملف الـ CSS لكل صفحة
+═══════════════════════════════════════ */
+
+.notif-dropdown {
+  min-width: 340px !important;
+  padding: 0 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15) !important;
+  border: 1px solid rgba(98,191,208,0.22) !important;
+  overflow: hidden !important;
+}
+
+.notif-header {
+  padding: 13px 16px;
+  background: linear-gradient(135deg, #62BFD0, #4da8b8);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.notif-header span { color: white; font-weight: 700; font-size: 0.9rem; }
+
+.btn-clear-notif {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: white; font-size: 0.75rem; font-weight: 600;
+  cursor: pointer; padding: 3px 11px; border-radius: 20px; transition: all 0.2s;
+}
+.btn-clear-notif:hover { background: rgba(255,255,255,0.38); }
+
+.notif-list-scroll {
+  max-height: 300px;
+  overflow-y: auto;
+}
+.notif-list-scroll::-webkit-scrollbar { width: 4px; }
+.notif-list-scroll::-webkit-scrollbar-thumb { background: rgba(98,191,208,0.4); border-radius: 10px; }
+
+.notif-empty {
+  list-style: none; color: #adb5bd; font-size: 0.88rem;
+  padding: 2rem 1rem; text-align: center;
+}
+
+.notif-item {
+  list-style: none; padding: 11px 14px;
+  display: flex; align-items: flex-start; gap: 10px;
+  cursor: pointer; transition: background 0.2s;
+  border-bottom: 1px solid rgba(98,191,208,0.08);
+  position: relative;
+}
+.notif-item:last-child { border-bottom: none; }
+.notif-item:hover { background: #E6F7FA; }
+.notif-item.unread { background: rgba(98,191,208,0.05); }
+
+.notif-icon {
+  width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%;
+  background: linear-gradient(135deg, #62BFD0, #4da8b8);
+  display: flex; align-items: center; justify-content: center;
+}
+.notif-icon i { color: white; font-size: 0.85rem; }
+
+.notif-content { flex: 1; min-width: 0; }
+.notif-title { font-size: 0.85rem; font-weight: 600; color: #03303D; }
+.notif-text  {
+  font-size: 0.78rem; color: #6c757d; margin-top: 2px; line-height: 1.4;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.notif-time  { font-size: 0.7rem; color: #62BFD0; margin-top: 3px; font-weight: 500; }
+
+.notif-delete-btn {
+  background: none; border: none; color: #ccc;
+  font-size: 0.8rem; cursor: pointer; padding: 3px 6px;
+  border-radius: 50%; transition: all 0.2s; flex-shrink: 0;
+  opacity: 0;
+}
+.notif-item:hover .notif-delete-btn { opacity: 1; }
+.notif-delete-btn:hover { color: #dc3545; background: rgba(220,53,69,0.1); }
+
+.btn-shop-more {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:9px 22px; background:var(--brand); color:white;
+  border-radius:10px; font-size:0.88rem; font-weight:700;
+  text-decoration:none; transition:all 0.3s ease;
+}
+.btn-shop-more:hover { background:#000; color:white; }
+
+@media (max-width:768px) {
+  .tracker-dot { width:36px; height:36px; font-size:0.9rem; }
+  .tracker-label { font-size:0.62rem; }
+  .order-header-card { flex-direction:column; }
+  .order-header-right { text-align:left; }
+  .btn-back { font-size:0.82rem; padding:8px 14px; }
+}
+@media (max-width:480px) {
+  .tracker-label { display:none; }
+}
+
+/* ═══════════════════════════════════════
+   ORDER_DETAILS.CSS — ADDITIONS
+   أضف الكود ده في آخر ملف Order_Details.css
+═══════════════════════════════════════ */
+
+/* New Status Badges in header card */
+.status-Processing      { background:rgba(13,110,253,0.2);  color:white; border:1px solid rgba(255,255,255,0.4); }
+.status-OutForDelivery  { background:rgba(255,193,7,0.3);   color:white; border:1px solid rgba(255,255,255,0.5); }
+.status-Delivered       { background:rgba(25,135,84,0.3);   color:white; border:1px solid rgba(255,255,255,0.5); }
+
+/* ── Incoming Order Details — extra pickup badges ── */
+.pickup-badge.not-submitted {
+  background: rgba(108,117,125,0.12);
+  color: #495057;
+  border: 1px solid rgba(108,117,125,0.3);
+}
+
+/* ── Pickup not-submitted card ── */
+.pickup-not-submitted {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.pickup-not-submitted-icon {
+  width: 48px; height: 48px; flex-shrink: 0;
+  background: linear-gradient(135deg, rgba(98,191,208,0.15), rgba(98,191,208,0.25));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: var(--brand);
+  border: 1.5px solid rgba(98,191,208,0.3);
+}
+
+.btn-add-pickup {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 20px;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  color: white; border: none; border-radius: 8px;
+  font-size: 0.88rem; font-weight: 700;
+  cursor: pointer; transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(98,191,208,0.35);
+}
+.btn-add-pickup:hover {
+  background: linear-gradient(135deg, #000, #1a1a1a);
+  color: white; transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* Search highlight */
+.search-highlight {
+  background: rgba(98,191,208,0.3);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* Search view all */
+.search-view-all {
+  padding: 10px 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--brand);
+  cursor: pointer;
+  background: var(--muted);
+  transition: background 0.2s;
+}
+.search-view-all:hover { background: rgba(98,191,208,0.2); }
+
+/* Cancel modal icon circle */
+.cancel-icon-circle {
+  width: 72px; height: 72px; margin: 0 auto;
+  background: rgba(220,53,69,0.1);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
